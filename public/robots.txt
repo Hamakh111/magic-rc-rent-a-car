@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin-login
+Disallow: /admin-dashboard
+Disallow: /admin/*
+Allow: /
+Sitemap: https://magicrc.tn/sitemap.xml

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-login
+Disallow: /admin-dashboard
+Disallow: /#/admin
+Disallow: /#/admin-login
+Disallow: /#/admin-dashboard
+Sitemap: https://magic-rc-rentacar.tn/sitemap.xml

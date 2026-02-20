@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Security: Environment files
+.env
+.env.*
+*.local
+
+# Security: SQL files with credentials (use security_migration.sql only)
+fix_admin_*.sql
+fix_booking_*.sql
+create_admin_*.sql
+seed_fleet.sql
+final_production_setup.sql
+
+# Security: Backup files
+*.backup
+*.bak
+
+# Security: Audit reports (keep locally, don't publish)
+SECURITY_REPORT*.md
+SECURITY_AUDIT*.md

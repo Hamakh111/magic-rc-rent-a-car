@@ -1,0 +1,575 @@
+/* ===== MAGIC RC ADMIN – MOBILE OPTIMIZATION (2026) ===== */
+/* Full mobile-first responsive admin dashboard */
+
+/* ===== SIDEBAR: COLLAPSIBLE ON TABLET ===== */
+@media (max-width: 1024px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        box-shadow: none;
+        width: 280px;
+        z-index: 60;
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .admin-sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 55;
+        animation: fade-in 0.2s;
+        backdrop-filter: blur(4px);
+    }
+
+    .admin-mobile-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        color: var(--admin-text);
+        padding: 8px;
+        min-height: 44px;
+        min-width: 44px;
+        cursor: pointer;
+    }
+}
+
+@media (min-width: 1025px) {
+    .admin-mobile-toggle {
+        display: none;
+    }
+
+    .admin-sidebar-overlay {
+        display: none !important;
+    }
+}
+
+/* ===== MOBILE: FULL OPTIMIZATION (<768px) ===== */
+@media (max-width: 768px) {
+
+    .admin-mobile-subheader {
+        display: flex !important;
+    }
+
+    /* Content padding */
+    .admin-content {
+        padding: 14px;
+        padding-bottom: 84px;
+    }
+
+    /* Form Stacking */
+    .admin-input-row,
+    .admin-input-row-3 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* KPI Grid – 2 column on mobile */
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .kpi-card {
+        padding: 16px;
+    }
+
+    .kpi-card .kpi-value {
+        font-size: 22px;
+    }
+
+    .kpi-card .kpi-label {
+        font-size: 10px;
+        letter-spacing: 0.3px;
+    }
+
+    .kpi-card .kpi-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+    }
+
+    .kpi-card .kpi-change {
+        font-size: 11px;
+    }
+
+    .kpi-card::after {
+        display: none;
+    }
+
+    /* Header adjustments */
+    .admin-header {
+        padding: 0 14px;
+        height: 56px;
+        background: white;
+    }
+
+    .admin-header-title {
+        font-size: 15px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 160px;
+    }
+
+    .admin-header-email {
+        display: none;
+    }
+
+    .admin-header-avatar {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+        border-radius: 10px;
+    }
+
+    /* ===== TABLE -> CARD LAYOUT ON MOBILE ===== */
+    .admin-table-wrapper {
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .admin-table-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        align-items: stretch;
+        background: white;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        border: 1px solid var(--admin-border-light);
+        box-shadow: var(--shadow-xs);
+    }
+
+    .admin-table-header h3 {
+        font-size: 15px;
+    }
+
+    .admin-table-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .admin-search {
+        width: 100%;
+        flex: 1;
+    }
+
+    .admin-search input {
+        width: 100%;
+    }
+
+    /* Transform table into card list */
+    .admin-table-scroll {
+        overflow-x: visible;
+    }
+
+    .admin-table {
+        display: block;
+        width: 100%;
+    }
+
+    .admin-table thead {
+        display: none;
+    }
+
+    .admin-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .admin-table tbody tr {
+        display: block;
+        background: white;
+        border: 1px solid var(--admin-border-light);
+        border-radius: 12px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow-xs);
+        transition: all 0.2s ease;
+    }
+
+    .admin-table tbody tr:hover {
+        box-shadow: var(--shadow-sm);
+    }
+
+    .admin-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--admin-border-light);
+        font-size: 13px;
+    }
+
+    .admin-table td:first-child {
+        padding-top: 0;
+    }
+
+    .admin-table td:last-child {
+        border-bottom: none;
+        padding-top: 10px;
+        padding-bottom: 0;
+        justify-content: flex-end;
+    }
+
+    /* Show data-label as prefix */
+    .admin-table td[data-label]::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--admin-text-dim);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        flex-shrink: 0;
+        margin-right: 8px;
+    }
+
+    /* Status badge mobile */
+    .status-badge {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    /* ===== TOUCH TARGETS ===== */
+    .admin-btn,
+    .admin-nav-item,
+    .admin-select {
+        min-height: 44px;
+    }
+
+    .admin-btn {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .admin-btn-sm {
+        padding: 8px 12px;
+        font-size: 12px;
+        min-height: 40px;
+    }
+
+    .admin-input {
+        padding: 14px 12px;
+        font-size: 16px;
+    }
+
+    .admin-select {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .admin-textarea {
+        font-size: 16px;
+        padding: 14px;
+    }
+
+    /* ===== MODAL FULL SCREEN ON MOBILE ===== */
+    .admin-modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .admin-modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: 95vh;
+        border-radius: 20px 20px 0 0;
+        display: flex;
+        flex-direction: column;
+        animation: slide-up 0.3s var(--ease-out);
+    }
+
+    @keyframes slide-up {
+        from {
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .admin-modal-header {
+        padding: 16px 20px;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+        border-radius: 20px 20px 0 0;
+    }
+
+    /* Swipe handle on modals */
+    .admin-modal-header::before {
+        content: '';
+        display: block;
+        width: 36px;
+        height: 4px;
+        background: var(--admin-border);
+        border-radius: 2px;
+        margin: 0 auto 12px;
+    }
+
+    .admin-modal-body {
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 16px 20px;
+    }
+
+    .admin-modal-footer {
+        border-radius: 0;
+        padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0));
+        position: sticky;
+        bottom: 0;
+    }
+
+    /* Confirm dialog stays centered */
+    .admin-confirm-overlay {
+        align-items: center;
+        padding: 20px;
+    }
+
+    .admin-confirm-dialog {
+        padding: 28px;
+    }
+
+    .admin-confirm-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .admin-confirm-actions .admin-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* ===== TOAST ON MOBILE ===== */
+    .toast-container {
+        top: auto;
+        bottom: 84px;
+        right: 10px;
+        left: 10px;
+    }
+
+    .toast-item {
+        min-width: auto;
+        max-width: 100%;
+    }
+
+    /* ===== CHART CONTAINER ===== */
+    .chart-container {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .chart-container h3 {
+        font-size: 14px;
+    }
+
+    /* ===== SIDEBAR NAV ITEMS – BIGGER TOUCH ===== */
+    .admin-nav-item {
+        padding: 14px 16px;
+        font-size: 15px;
+        gap: 14px;
+        border-radius: 10px;
+    }
+
+    .admin-sidebar-logo {
+        padding: 20px 16px;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .admin-empty {
+        padding: 36px 16px;
+    }
+
+    /* ===== LOGIN CARD ===== */
+    .admin-login-card {
+        padding: 32px 24px;
+        border-radius: 20px;
+        margin: 16px;
+    }
+
+    .admin-login-logo h1 {
+        font-size: 20px;
+    }
+
+    .admin-login-btn {
+        padding: 16px;
+        font-size: 16px;
+        min-height: 52px;
+    }
+}
+
+/* ===== EXTRA SMALL SCREENS (<375px) ===== */
+@media (max-width: 375px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-card .kpi-value {
+        font-size: 20px;
+    }
+
+    .admin-header-title {
+        max-width: 120px;
+        font-size: 14px;
+    }
+
+    .admin-content {
+        padding: 10px;
+        padding-bottom: 84px;
+    }
+}
+
+/* ===== ADMIN BOTTOM NAVIGATION BAR (MOBILE) ===== */
+.admin-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .admin-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--admin-border-light);
+        padding: 4px 0 calc(4px + env(safe-area-inset-bottom, 0));
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    .admin-bottom-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 10px;
+        min-width: 56px;
+        min-height: 48px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 10px;
+        font-weight: 500;
+        color: var(--admin-text-dim);
+        transition: all 0.2s ease;
+        text-decoration: none;
+        border-radius: 10px;
+    }
+
+    .admin-bottom-nav-item:active {
+        background: var(--admin-surface-hover);
+        transform: scale(0.95);
+    }
+
+    .admin-bottom-nav-item.active {
+        color: var(--admin-burgundy);
+        font-weight: 700;
+    }
+
+    .admin-bottom-nav-item.active .bottom-nav-icon {
+        color: var(--admin-burgundy);
+    }
+
+    .admin-bottom-nav-item .bottom-nav-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 60px;
+    }
+}
+
+/* ===== SWIPE INDICATOR FOR CARDS ===== */
+@media (max-width: 768px) {
+    .admin-table tbody tr {
+        position: relative;
+    }
+
+    .admin-table tbody tr:active {
+        transform: scale(0.98);
+    }
+}
+
+/* ===== PULL-TO-REFRESH INDICATOR ===== */
+.admin-pull-indicator {
+    text-align: center;
+    padding: 12px;
+    color: var(--admin-text-dim);
+    font-size: 12px;
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .admin-pull-indicator {
+        display: block;
+    }
+}
+
+/* ===== LANDSCAPE OPTIMIZATIONS ===== */
+@media (max-width: 768px) and (orientation: landscape) {
+    .admin-header {
+        height: 48px;
+    }
+
+    .admin-content {
+        padding: 8px;
+        padding-bottom: 70px;
+    }
+
+    .admin-bottom-nav {
+        padding: 2px 0 calc(2px + env(safe-area-inset-bottom, 0));
+    }
+
+    .admin-bottom-nav-item {
+        min-height: 40px;
+        padding: 4px 8px;
+    }
+
+    .admin-bottom-nav-item .bottom-nav-label {
+        display: none;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+
+    .admin-sidebar,
+    .admin-bottom-nav,
+    .admin-mobile-toggle,
+    .admin-sidebar-overlay {
+        display: none !important;
+    }
+
+    .admin-main {
+        margin-left: 0 !important;
+    }
+
+    .admin-header {
+        position: static;
+    }
+}
